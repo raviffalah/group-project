@@ -68,33 +68,33 @@ CUSTOM_CSS = """
     .page-header {
         margin-bottom: 0.9rem;
         padding-bottom: 0.55rem;
-        border-bottom: 1px solid #E2E8F0;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.25);
     }
     .page-header h2 {
         margin: 0;
         font-size: 1.55rem;
         font-weight: 700;
         letter-spacing: -0.02em;
-        color: #0F172A;
+        color: #F8FAFC;
     }
     .page-header p {
         margin: 0.2rem 0 0 0;
         font-size: 0.92rem;
-        color: #64748B;
+        color: #CBD5E1;
     }
     .section-title {
         font-size: 0.8rem;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.06em;
-        color: #475569;
+        color: #CBD5E1;
         margin-bottom: 0.5rem;
     }
     .badge-pill {
         display: inline-block;
-        background-color: #EFF6FF;
-        color: #1D4ED8;
-        border: 1px solid #BFDBFE;
+        background-color: rgba(59, 130, 246, 0.16);
+        color: #93C5FD;
+        border: 1px solid rgba(96, 165, 250, 0.38);
         padding: 0.2rem 0.65rem;
         border-radius: 999px;
         font-size: 0.78rem;
@@ -102,10 +102,16 @@ CUSTOM_CSS = """
         margin-bottom: 0.6rem;
     }
     div[data-testid="stMetric"] {
-        background-color: #F8FAFC;
-        border: 1px solid #E2E8F0;
+        background-color: #1E293B;
+        border: 1px solid #334155;
         border-radius: 12px;
         padding: 0.7rem 0.9rem;
+    }
+    div[data-testid="stMetricLabel"] {
+        color: #CBD5E1 !important;
+    }
+    div[data-testid="stMetricValue"] {
+        color: #F8FAFC !important;
     }
     button[kind="primary"] {
         border-radius: 999px !important;
@@ -141,55 +147,55 @@ CUSTOM_CSS = """
         border: 2px solid #FEE2E2;
     }
     .compact-stat-card {
-        background-color: #FFFFFF;
-        border: 1px solid #E2E8F0;
+        background-color: #1E293B;
+        border: 1px solid #334155;
         border-radius: 14px;
         padding: 0.75rem 1rem;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
     }
     .compact-stat-highlight {
         background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
-        border: 1px solid #1E3A8A;
+        border: 1px solid #3B82F6;
         border-radius: 14px;
         padding: 0.75rem 1rem;
-        color: #FFFFFF;
-        box-shadow: 0 4px 12px rgba(30, 58, 138, 0.16);
+        color: #F8FAFC;
+        box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
     }
     .compact-stat-label {
         font-size: 0.7rem;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.06em;
-        color: #64748B;
+        color: #CBD5E1;
         margin-bottom: 0.15rem;
     }
     .compact-stat-highlight .compact-stat-label {
-        color: #93C5FD;
+        color: #BFDBFE;
     }
     .compact-stat-value {
         font-size: 1.18rem;
         font-weight: 700;
-        color: #0F172A;
+        color: #F8FAFC;
         line-height: 1.25;
     }
     .compact-stat-highlight .compact-stat-value {
-        color: #FFFFFF;
+        color: #60A5FA;
     }
     .compact-stat-sub {
         font-size: 0.76rem;
-        color: #64748B;
+        color: #94A3B8;
         margin-top: 0.12rem;
     }
     .compact-stat-highlight .compact-stat-sub {
-        color: #CBD5E1;
+        color: #E2E8F0;
     }
     .profile-card {
-        background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
-        border: 1px solid #E2E8F0;
+        background: linear-gradient(180deg, #1E293B 0%, #0F172A 100%);
+        border: 1px solid #334155;
         border-radius: 14px;
         padding: 1.5rem 1.25rem;
         text-align: center;
-        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
         margin-bottom: 0.75rem;
     }
     .avatar-circle {
@@ -203,115 +209,115 @@ CUSTOM_CSS = """
         font-size: 1.5rem;
         font-weight: 700;
         color: #FFFFFF;
-        box-shadow: 0 4px 12px rgba(30, 58, 138, 0.22);
+        box-shadow: 0 4px 12px rgba(30, 58, 138, 0.35);
     }
     .profile-name {
         font-size: 1.15rem;
         font-weight: 700;
-        color: #0F172A;
+        color: #F8FAFC;
         margin-bottom: 0.2rem;
     }
     .profile-role {
         font-size: 0.86rem;
-        color: #475569;
+        color: #CBD5E1;
         margin-bottom: 0.55rem;
     }
     .profile-tag {
         display: inline-block;
-        background-color: #EFF6FF;
-        color: #1E3A8A;
-        border: 1px solid #BFDBFE;
+        background-color: rgba(59, 130, 246, 0.18);
+        color: #93C5FD;
+        border: 1px solid rgba(96, 165, 250, 0.38);
         border-radius: 999px;
         padding: 0.18rem 0.65rem;
         font-size: 0.76rem;
         font-weight: 600;
     }
     .module-card {
-        background-color: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-top: 4px solid #1E3A8A;
+        background-color: #1E293B;
+        border: 1px solid #334155;
+        border-top: 4px solid #3B82F6;
         border-radius: 12px;
         padding: 1.15rem 1.25rem;
-        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
         margin-bottom: 0.75rem;
         min-height: 145px;
     }
     .module-card h3 {
         margin: 0 0 0.4rem 0;
         font-size: 1.05rem;
-        color: #0F172A;
+        color: #F8FAFC;
     }
     .module-card p {
         margin: 0;
         font-size: 0.9rem;
-        color: #475569;
+        color: #CBD5E1;
         line-height: 1.45;
     }
     .city-stat-card {
-        background-color: #FFFFFF;
-        border: 1px solid #E2E8F0;
+        background-color: #1E293B;
+        border: 1px solid #334155;
         border-radius: 12px;
         padding: 1rem 1.25rem;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
     }
     .city-stat-card-highlight {
         background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
-        border: 1px solid #1E3A8A;
+        border: 1px solid #3B82F6;
         border-radius: 12px;
         padding: 1rem 1.25rem;
-        color: #FFFFFF;
-        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+        color: #F8FAFC;
+        box-shadow: 0 4px 14px rgba(30, 58, 138, 0.25);
     }
     .city-stat-label {
         font-size: 0.75rem;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.06em;
-        color: #64748B;
+        color: #CBD5E1;
         margin-bottom: 0.25rem;
     }
     .city-stat-card-highlight .city-stat-label {
-        color: #93C5FD;
+        color: #BFDBFE;
     }
     .city-stat-value {
         font-size: 1.45rem;
         font-weight: 700;
-        color: #0F172A;
+        color: #F8FAFC;
     }
     .city-stat-card-highlight .city-stat-value {
-        color: #FFFFFF;
+        color: #60A5FA;
     }
     .route-banner {
-        background-color: #EFF6FF;
-        border: 1px solid #BFDBFE;
+        background-color: rgba(30, 58, 138, 0.35);
+        border: 1px solid rgba(96, 165, 250, 0.4);
         border-radius: 10px;
         padding: 0.85rem 1.15rem;
-        color: #0F172A;
+        color: #F1F5F9;
         font-weight: 600;
         margin: 1rem 0 1.25rem 0;
     }
     .segment-card {
-        background-color: #FFFFFF;
-        border: 1px solid #E2E8F0;
+        background-color: #1E293B;
+        border: 1px solid #334155;
         border-radius: 12px;
         padding: 0.5rem 1.1rem;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
     }
     .segment-row {
         display: flex;
         justify-content: space-between;
         align-items: center;
         padding: 0.65rem 0;
-        border-bottom: 1px solid #F1F5F9;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.2);
         font-size: 0.94rem;
-        color: #0F172A;
+        color: #F1F5F9;
     }
     .segment-row:last-child {
         border-bottom: none;
     }
     .segment-dist {
         font-weight: 700;
-        color: #1E3A8A;
+        color: #60A5FA;
     }
 </style>
 """
