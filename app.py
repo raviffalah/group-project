@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import base64
 import math
+from pathlib import Path
 import numpy as np
 from PIL import Image, UnidentifiedImageError
 import streamlit as st
@@ -210,6 +212,17 @@ CUSTOM_CSS = """
         font-weight: 700;
         color: #FFFFFF;
         box-shadow: 0 4px 12px rgba(30, 58, 138, 0.35);
+    }
+    .member-avatar-img {
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        object-fit: cover;
+        object-position: center 15%;
+        margin: 0 auto 0.85rem auto;
+        display: block;
+        border: 3px solid #3B82F6;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
     }
     .profile-name {
         font-size: 1.15rem;
@@ -878,6 +891,15 @@ def _navigate_to(page_name: str) -> None:
     st.session_state["main_menu_nav"] = page_name
 
 
+def _load_member_photo_data_uri(filename: str) -> str | None:
+    """Load a member photo from assets/members as a base64 data URI."""
+    photo_path = Path(__file__).resolve().parent / "assets" / "members" / filename
+    if not photo_path.is_file():
+        return None
+    encoded = base64.b64encode(photo_path.read_bytes()).decode("ascii")
+    return f"data:image/jpeg;base64,{encoded}"
+
+
 def render_home_page() -> None:
     """Render the default Home Page introducing the project and group members."""
     st.markdown(
@@ -900,40 +922,47 @@ def render_home_page() -> None:
     st.markdown("### Group Members")
     members = [
         {
-            "name": "Grasya",
+            "name": "Grasya Tiara Lahutung",
             "initials": "G",
             "gradient": "linear-gradient(135deg, #1E3A8A, #3B82F6)",
-            "role": "Vector Operations & Mathematical Modeling",
-            "tag": "Group Member",
+            "student_id": "004202500016",
+            "photo": "grasya.jpg",
         },
         {
-            "name": "Meinisa",
+            "name": "Meinissa Husna Salamah",
             "initials": "M",
             "gradient": "linear-gradient(135deg, #0F766E, #14B8A6)",
-            "role": "Geometric Transformations & Matrix Lab",
-            "tag": "Group Member",
+            "student_id": "004202500072",
+            "photo": "meinissa.jpg",
         },
         {
-            "name": "Ravif",
+            "name": "Ravif Ahmad Falah",
             "initials": "R",
             "gradient": "linear-gradient(135deg, #6D28D9, #8B5CF6)",
-            "role": "Spatial Visualization & City Vectors",
-            "tag": "Group Member",
+            "student_id": "004202500067",
+            "photo": "ravif.jpg",
         },
     ]
 
     m_cols = st.columns(3, gap="medium")
     for col, member in zip(m_cols, members):
         with col:
+            photo_uri = _load_member_photo_data_uri(member["photo"])
+            if photo_uri:
+                avatar_html = (
+                    f'<img src="{photo_uri}" alt="{member["name"]}" class="member-avatar-img" />'
+                )
+            else:
+                avatar_html = (
+                    f'<div class="avatar-circle" style="background: {member["gradient"]};">'
+                    f'{member["initials"]}</div>'
+                )
             st.markdown(
                 f"""
                 <div class="profile-card">
-                    <div class="avatar-circle" style="background: {member['gradient']};">
-                        {member['initials']}
-                    </div>
+                    {avatar_html}
                     <div class="profile-name">{member['name']}</div>
-                    <div class="profile-role">{member['role']}</div>
-                    <span class="profile-tag">{member['tag']}</span>
+                    <span class="profile-tag">Student ID: {member['student_id']}</span>
                 </div>
                 """,
                 unsafe_allow_html=True,
@@ -1196,9 +1225,9 @@ def main() -> None:
             st.markdown(
                 """
                 **Group Members**
-                - Grasya
-                - Meinisa
-                - Ravif
+                - Grasya Tiara Lahutung
+                - Meinissa Husna Salamah
+                - Ravif Ahmad Falah
                 """
             )
         elif menu == "Vector Operations & Visualization":

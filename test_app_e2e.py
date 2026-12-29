@@ -32,8 +32,16 @@ def test_home_page_is_default_and_shows_members_and_navigation():
     assert at.sidebar.radio(key="main_menu_nav").value == "Home"
 
     rendered_markdown = "\n".join(el.value for el in at.markdown)
-    for member in ("Grasya", "Meinisa", "Ravif"):
-        assert member in rendered_markdown
+    for expected in (
+        "Grasya Tiara Lahutung",
+        "004202500016",
+        "Meinissa Husna Salamah",
+        "004202500072",
+        "Ravif Ahmad Falah",
+        "004202500067",
+        "data:image/jpeg;base64,",
+    ):
+        assert expected in rendered_markdown
 
     # Quick-launch button navigates from Home to City Vector Map
     at.button(key="nav_btn_city").click().run()

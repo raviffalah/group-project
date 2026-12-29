@@ -9,12 +9,12 @@ import plotly.graph_objects as go
 
 from src.vector_math import EPS, format_number, format_vector
 
-COLOR_U = "#2563EB"       # Royal blue
-COLOR_V = "#0D9488"       # Teal
-COLOR_RES = "#EA580C"     # Vivid orange
-COLOR_AUX = "#64748B"     # Slate gray
-COLOR_PURPLE = "#7C3AED"  # Purple
-COLOR_UNIT = "#D97706"    # Amber
+COLOR_U = "#3B82F6"       # Bright royal blue
+COLOR_V = "#14B8A6"       # Bright teal
+COLOR_RES = "#F97316"     # Vivid orange
+COLOR_AUX = "#94A3B8"     # Light slate gray
+COLOR_PURPLE = "#A78BFA"  # Bright purple
+COLOR_UNIT = "#FBBF24"    # Bright amber
 
 
 def _compute_extent(points: Sequence[np.ndarray], min_extent: float = 2.0) -> float:
@@ -29,28 +29,31 @@ def _compute_extent(points: Sequence[np.ndarray], min_extent: float = 2.0) -> fl
 
 def _base_2d_layout(title: str, extent: float) -> go.Layout:
     return go.Layout(
-        title=dict(text=title, font=dict(size=16, color="#0F172A"), x=0.02),
+        title=dict(text=title, font=dict(size=16, color="#F8FAFC"), x=0.02),
+        font=dict(color="#E2E8F0"),
         paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="#F8FAFC",
-        margin=dict(l=45, r=25, t=50, b=45),
+        plot_bgcolor="#111827",
+        margin=dict(l=45, r=25, t=55, b=45),
         height=480,
         xaxis=dict(
             range=[-extent, extent],
             zeroline=True,
-            zerolinecolor="#94A3B8",
+            zerolinecolor="#64748B",
             zerolinewidth=1.5,
-            gridcolor="#E2E8F0",
-            title="X",
+            gridcolor="rgba(148, 163, 184, 0.18)",
+            tickfont=dict(color="#CBD5E1"),
+            title=dict(text="X", font=dict(color="#E2E8F0")),
         ),
         yaxis=dict(
             range=[-extent, extent],
             zeroline=True,
-            zerolinecolor="#94A3B8",
+            zerolinecolor="#64748B",
             zerolinewidth=1.5,
-            gridcolor="#E2E8F0",
+            gridcolor="rgba(148, 163, 184, 0.18)",
             scaleanchor="x",
             scaleratio=1,
-            title="Y",
+            tickfont=dict(color="#CBD5E1"),
+            title=dict(text="Y", font=dict(color="#E2E8F0")),
         ),
         legend=dict(
             orientation="h",
@@ -58,7 +61,10 @@ def _base_2d_layout(title: str, extent: float) -> go.Layout:
             y=1.02,
             xanchor="right",
             x=1.0,
-            bgcolor="rgba(255,255,255,0.85)",
+            bgcolor="rgba(15, 23, 42, 0.85)",
+            bordercolor="#334155",
+            borderwidth=1,
+            font=dict(color="#E2E8F0"),
         ),
         hovermode="closest",
     )
@@ -113,20 +119,22 @@ def _add_2d_vector(
 def _base_3d_layout(title: str, extent: float) -> go.Layout:
     axis_cfg = dict(
         range=[-extent, extent],
-        backgroundcolor="#F8FAFC",
-        gridcolor="#CBD5E1",
+        backgroundcolor="#111827",
+        gridcolor="rgba(148, 163, 184, 0.25)",
         zerolinecolor="#64748B",
+        tickfont=dict(color="#CBD5E1"),
         showbackground=True,
     )
     return go.Layout(
-        title=dict(text=title, font=dict(size=16, color="#0F172A"), x=0.02),
+        title=dict(text=title, font=dict(size=16, color="#F8FAFC"), x=0.02),
+        font=dict(color="#E2E8F0"),
         paper_bgcolor="rgba(0,0,0,0)",
-        margin=dict(l=10, r=10, t=50, b=10),
+        margin=dict(l=10, r=10, t=55, b=10),
         height=520,
         scene=dict(
-            xaxis=dict(**axis_cfg, title="X"),
-            yaxis=dict(**axis_cfg, title="Y"),
-            zaxis=dict(**axis_cfg, title="Z"),
+            xaxis=dict(**axis_cfg, title=dict(text="X", font=dict(color="#E2E8F0"))),
+            yaxis=dict(**axis_cfg, title=dict(text="Y", font=dict(color="#E2E8F0"))),
+            zaxis=dict(**axis_cfg, title=dict(text="Z", font=dict(color="#E2E8F0"))),
             aspectmode="cube",
             camera=dict(eye=dict(x=1.45, y=1.45, z=1.1)),
         ),
@@ -136,7 +144,10 @@ def _base_3d_layout(title: str, extent: float) -> go.Layout:
             y=1.0,
             xanchor="right",
             x=1.0,
-            bgcolor="rgba(255,255,255,0.85)",
+            bgcolor="rgba(15, 23, 42, 0.85)",
+            bordercolor="#334155",
+            borderwidth=1,
+            font=dict(color="#E2E8F0"),
         ),
     )
 
@@ -152,7 +163,7 @@ def _add_3d_axes_guides(fig: go.Figure, extent: float) -> None:
                 y=coords[1],
                 z=coords[2],
                 mode="lines",
-                line=dict(color="#CBD5E1", width=1.5, dash="dot"),
+                line=dict(color="#475569", width=1.5, dash="dot"),
                 showlegend=False,
                 hoverinfo="skip",
                 name=label,
